@@ -4,7 +4,26 @@
 require_once 'config.php';
 require_once 'src/plantes.php';
 
-$plantes = getAllPlantes($pdo);
+
+if(isset($_GET['recherche'])){
+    $recherche = $_GET['recherche'];
+}else {
+    $recherche = '';
+}
+
+if(isset($_GET['categorie'])){
+    $categorie = $_GET['categorie'];
+}else{
+    $categorie = '';
+}
+
+if(isset($_GET['tri'])){
+    $tri = $_GET['tri'];
+}else{
+    $tri = '';
+}
+
+$plantes = searchPlantes($pdo, $recherche);
 
 $totalPlantes = count($plantes);
 
@@ -95,6 +114,37 @@ foreach($plantes as $plante){
             <h2 class="text-xl font-bold mb-4">
                 Inventaire des plantes
             </h2>
+            <form method="GET" action="index.php">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 md:sticky md:top-20">
+                    <div>
+                        <label for="recherche" class="sr-only">Recherche</label>
+                        <input id="recherche" type="search" placeholder="Rechercher..." name="recherche"
+                            class="w-full border border-stone-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label for="filtre-categorie" class="sr-only">Catégorie</label>
+                        <select id="filtre-categorie" name="categorie" class="w-full border border-stone-300 rounded-lg p-2">
+                            <option value="">Toutes les catégories</option>
+                            <option>Plante d'intérieur</option>
+                            <option>Aromatique</option>
+                            <option>Arbre fruitier</option>
+                            <option>Succulente</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="tri" class="sr-only">Trier par</label>
+                        <select id="tri" name="tri" class="w-full border border-stone-300 rounded-lg p-2">
+                            <option value="">Aucun tri</option>
+                            <option value="nom-asc">Nom (A-Z)</option>
+                            <option value="nom-desc">Nom (Z-A)</option>
+                            <option value="prix-asc">Prix croissant</option>
+                            <option value="prix-desc">Prix décroissant</option>
+                            <option value="quantite">Quantité</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit">Rechercher</button>
+            </form>  
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
