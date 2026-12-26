@@ -26,28 +26,28 @@ VALUES
 ('Adam Rami', 'Tanger', '0677777777', 'adam@gmail.com'),
 ('Nour Bennis', 'Safi', '0688888888', 'nour@gmail.com');
 
-INSERT INTO plante (nom, categorie, prix, stock, seuil_alerte)
+INSERT INTO plante (nom, categorie, prix, stock, seuil_alerte, image_plant)
 VALUES
-('Menthe Verte', 3, 15, 46, 5),
-('Menthe Poivrée', 3, 35, 7, 5),
-('Basilic Grand Vert', 3, 19, 23, 5),
-('Basilic Pourpre', 3, 16, 1, 5),
-('Monstera Deliciosa', 1, 69.50, 30, 5),
-('Monstera Adansonii', 1, 133, 28, 5),
-('Ficus Elastica', 1, 112, 44, 5),
-('Ficus Lyrata', 1, 231, 0, 5),
-('Lavande Officinale', 2, 80, 44, 5),
-('Lavande Papillon', 2, 125, 15, 5),
-('Bougainvillier Violet', 2, 71, 54, 5),
-('Jasmin Blanc', 2, 165.50, 4, 5),
-('Aloe Vera', 4, 92, 63, 5),
-('Sansevieria Langue de Belle-Mère', 4, 64, 31, 5),
-('Arbre de Jade', 4, 35.50, 20, 5),
-('Echeveria Elegans', 4, 81, 4, 5),
-('Olivier Picholine Marocaine', 5, 390, 44, 5),
-('Citronnier Quatre Saisons', 5, 338.50, 16, 5),
-('Oranger Valencia', 5, 190, 52, 5),
-('Mandarinier Clémentinier', 5, 301, 1, 5);
+('Menthe Verte', 3, 15, 46, 5, 'public/images/01-menthe-verte.jpg'),
+('Menthe Poivrée', 3, 35, 7, 5, 'public/images/01-menthe-verte.jpg'),
+('Basilic Grand Vert', 3, 19, 23, 5, 'public/images/02-basilic.jpg'),
+('Basilic Pourpre', 3, 16, 1, 5, 'public/images/02-basilic.jpg'),
+('Monstera Deliciosa', 1, 69.50, 30, 5, 'public/images/17-monstera.jpg'),
+('Monstera Adansonii', 1, 133, 28, 5, 'public/images/17-monstera.jpg'),
+('Ficus Elastica', 1, 112, 44, 5, 'public/images/16-ficus.jpg'),
+('Ficus Lyrata', 1, 231, 0, 5, 'public/images/16-ficus.jpg'),
+('Lavande Officinale', 2, 80, 44, 5, 'public/images/04-lavande.jpg'),
+('Lavande Papillon', 2, 125, 15, 5, 'public/images/04-lavande.jpg'),
+('Bougainvillier Violet', 2, 71, 54, 5, 'public/images/09-bougainvillier.jpg'),
+('Jasmin Blanc', 2, 165.50, 4, 5, 'public/images/06-geranium.jpg'),
+('Aloe Vera', 4, 92, 63, 5, 'public/images/12-aloe-vera.jpg'),
+('Sansevieria Langue de Belle-Mère', 4, 64, 31, 5, 'public/images/18-sansevieria.jpg'),
+('Arbre de Jade', 4, 35.50, 20, 5, 'public/images/13-arbre-de-jade.jpg'),
+('Echeveria Elegans', 4, 81, 4, 5, 'public/images/10-echeveria.jpg'),
+('Olivier Picholine Marocaine', 5, 390, 44, 5, 'public/images/15-olivier.jpg'),
+('Citronnier Quatre Saisons', 5, 338.50, 16, 5, 'public/images/14-oranger.jpg'),
+('Oranger Valencia', 5, 190, 52, 5, 'public/images/14-oranger.jpg'),
+('Mandarinier Clémentinier', 5, 301, 1, 5, 'public/images/14-oranger.jpg');
 
 INSERT INTO commande (date_commande, status, client_id)
 VALUES

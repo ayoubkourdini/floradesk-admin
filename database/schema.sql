@@ -27,6 +27,7 @@ CREATE TABLE plante (
     prix DECIMAL(8, 2) NOT NULL CHECK(prix > 0),
     stock INT NOT NULL CHECK(stock >= 0),
     seuil_alerte INT NOT NULL,
+    image_plant VARCHAR(255),
     FOREIGN KEY (categorie) REFERENCES categorie(id) ON DELETE RESTRICT
 );
 
