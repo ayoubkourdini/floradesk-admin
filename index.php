@@ -23,7 +23,7 @@ if(isset($_GET['tri'])){
     $tri = '';
 }
 
-$plantes = searchPlantes($pdo, $recherche);
+$plantes = searchPlantes($pdo, $recherche, $categorie, $tri);
 
 $totalPlantes = count($plantes);
 
@@ -118,28 +118,28 @@ foreach($plantes as $plante){
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 md:sticky md:top-20">
                     <div>
                         <label for="recherche" class="sr-only">Recherche</label>
-                        <input id="recherche" type="search" placeholder="Rechercher..." name="recherche"
+                        <input id="recherche" type="search" placeholder="Rechercher..." name="recherche" value= "<?php echo htmlspecialchars($recherche);?>"
                             class="w-full border border-stone-300 rounded-lg p-2">
                     </div>
                     <div>
                         <label for="filtre-categorie" class="sr-only">Catégorie</label>
                         <select id="filtre-categorie" name="categorie" class="w-full border border-stone-300 rounded-lg p-2">
-                            <option value="">Toutes les catégories</option>
-                            <option>Plante d'intérieur</option>
-                            <option>Aromatique</option>
-                            <option>Arbre fruitier</option>
-                            <option>Succulente</option>
+                            <option value="" <?php echo ($categorie === '') ? 'selected' : ''; ?>>Toutes les catégories</option>
+                            <option value="Plante d'intérieur" <?php echo($categorie === "Plante d'intérieur") ? "selected" : "" ?>>Plante d'intérieur</option>
+                            <option value="Aromatique" <?php echo($categorie === "Aromatique") ? "selected" : "" ?>>Aromatique</option>
+                            <option value="Arbre fruitier" <?php echo($categorie === "Arbre fruitier") ? "selected" : "" ?>>Arbre fruitier</option>
+                            <option value="Succulente" <?php echo($categorie === "Succulente") ? "selected" : "" ?>>Succulente</option>
                         </select>
                     </div>
                     <div>
                         <label for="tri" class="sr-only">Trier par</label>
                         <select id="tri" name="tri" class="w-full border border-stone-300 rounded-lg p-2">
                             <option value="">Aucun tri</option>
-                            <option value="nom-asc">Nom (A-Z)</option>
-                            <option value="nom-desc">Nom (Z-A)</option>
-                            <option value="prix-asc">Prix croissant</option>
-                            <option value="prix-desc">Prix décroissant</option>
-                            <option value="quantite">Quantité</option>
+                            <option value="nom-asc" <?php echo ($tri === 'nom-asc') ? 'selected' : '' ?>>Nom (A-Z)</option>
+                            <option value="nom-desc" <?php echo ($tri === 'nom-desc') ? 'selected' : '' ?>>Nom (Z-A)</option>
+                            <option value="prix-asc" <?php echo ($tri === 'prix-asc') ? 'selected' : '' ?>>Prix croissant</option>
+                            <option value="prix-desc" <?php echo ($tri === 'prix-desc') ? 'selected' : '' ?>>Prix décroissant</option>
+                            <option value="quantite" <?php echo ($tri === 'quantite') ? 'selected' : '' ?>>Quantité</option>
                         </select>
                     </div>
                 </div>
