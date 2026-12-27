@@ -1,4 +1,3 @@
-
 <?php
 
 $host = 'host.docker.internal';

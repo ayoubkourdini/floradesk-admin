@@ -1,8 +1,7 @@
-
 <?php
-
 require_once 'config.php';
 require_once 'src/plantes.php';
+require_once 'src/categories.php';
 $categories = getAllCategories($pdo);
 
 $erreurs = [];
@@ -42,8 +41,19 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $image_plant = trim($_POST['image_plant']);
     if(!empty($image_plant) && filter_var($image_plant, FILTER_VALIDATE_URL) === false){
     $erreurs['image_plant'] = "Veuillez saisir une URL valide.";
+    }
+    if(empty($erreurs)){
+    $sql = "INSERT INTO plante (nom, categorie, prix, stock, seuil_alerte, image_plant)
+    VALUES (:nom, :categorie, :prix, :stock, :seuil_alerte, :image_plant)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['nom' => $nom, 'categorie' => $categorie, 'prix' => $prix, 'stock' => $stock, 'seuil_alerte' => $seuil_alerte, 'image_plant' => $image_plant]);
+    header('Location: index.php');
+    exit;
 }
+
 }
+
+
 
 if(isset($_GET['recherche'])){
     $recherche = $_GET['recherche'];
