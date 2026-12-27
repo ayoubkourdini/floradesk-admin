@@ -108,6 +108,7 @@ foreach($plantes as $plante){
             <ul class="flex gap-4 text-sm">
                 <li><a href="#dashboard" class="hover:text-emerald-700">Dashboard</a></li>
                 <li><a href="#inventaire" class="hover:text-emerald-700">Inventaire</a></li>
+                <li><a href="commandes.php" class="hover:text-emerald-700">Commandes</a></li>
             </ul>
         </div>
     </nav>
