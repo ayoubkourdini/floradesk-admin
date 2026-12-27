@@ -56,3 +56,11 @@ function addPlant($pdo, $nom, $categorie, $prix, $stock, $seuil_alerte, $image_p
     $stmt = $pdo->prepare($sql);
     $stmt->execute(['nom' => $nom, 'categorie' => $categorie, 'prix' => $prix, 'stock' => $stock, 'seuil_alerte' => $seuil_alerte, 'image_plant' => $image_plant]);
 }
+
+function updatePlant($pdo, $id, $nom, $categorie, $prix, $stock, $seuil_alerte, $image_plant){
+    $sql = "UPDATE plante SET nom = :nom, categorie = :categorie, prix = :prix, stock = :stock, seuil_alerte = :seuil_alerte,
+     image_plant = :image_plant
+     WHERE id = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['id' => $id,'nom' => $nom, 'categorie' => $categorie, 'prix' => $prix, 'stock' => $stock, 'seuil_alerte' => $seuil_alerte, 'image_plant' => $image_plant]);
+}

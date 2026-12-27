@@ -364,6 +364,8 @@ foreach($plantes as $plante){
                             echo '</span>';
                         }
 
+                        echo '<a href="modifier.php?id=' . $plante['id'] . '" class="text-blue-600 hover:underline">Modifier</a>';
+
                         echo '</article>';
                     }
                     ?>
