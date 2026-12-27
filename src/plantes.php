@@ -64,3 +64,23 @@ function updatePlant($pdo, $id, $nom, $categorie, $prix, $stock, $seuil_alerte, 
     $stmt = $pdo->prepare($sql);
     $stmt->execute(['id' => $id,'nom' => $nom, 'categorie' => $categorie, 'prix' => $prix, 'stock' => $stock, 'seuil_alerte' => $seuil_alerte, 'image_plant' => $image_plant]);
 }
+
+function deletePlant($pdo, $id){
+    try {
+        $pdo->beginTransaction();
+
+        $sql = "DELETE FROM fournir WHERE plante_id = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        $sql = "DELETE FROM plante WHERE id = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        $pdo->commit();
+
+    } catch (PDOException $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}

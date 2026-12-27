@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once 'config.php';
 require_once 'src/plantes.php';
 require_once 'src/categories.php';
@@ -122,6 +123,16 @@ foreach($plantes as $plante){
             </p>
         </div>
     </header>
+
+    <?php if (isset($_SESSION['message'])): ?>
+    <div class="max-w-6xl mx-auto px-4 mt-6">
+        <p class="bg-emerald-100 text-emerald-800 rounded-lg p-3">
+            <?php echo htmlspecialchars($_SESSION['message']); ?>
+        </p>
+    </div>
+
+    <?php unset($_SESSION['message']); ?>
+<?php endif; ?>
 
     <section id="dashboard" aria-labelledby="titre-kpi" class="max-w-6xl mx-auto px-4 mt-12">
 
@@ -365,6 +376,17 @@ foreach($plantes as $plante){
                         }
 
                         echo '<a href="modifier.php?id=' . $plante['id'] . '" class="text-blue-600 hover:underline">Modifier</a>';
+
+                        echo '<form action="supprimer.php" method="POST"
+                               onsubmit="return confirm(\'Voulez-vous vraiment supprimer cette plante ?\')">';
+
+                        echo '<input type="hidden" name="id" value="' . (int) $plante['id'] . '">';
+
+                        echo '<button type="submit" class="text-red-600 hover:underline ml-3">';
+                        echo 'Supprimer';
+                        echo '</button>';
+
+                        echo '</form>';
 
                         echo '</article>';
                     }
