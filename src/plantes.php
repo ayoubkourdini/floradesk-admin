@@ -42,3 +42,17 @@ function searchPlantes($pdo, $recherche, $categorie, $tri){
     return $plantes;
 }
 
+function getPlantById($pdo, $id){
+    $sql = "SELECT * FROM plante WHERE id = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['id' => $id]);
+    $plantes = $stmt->fetch();
+    return $plantes;
+}
+
+function addPlant($pdo, $nom, $categorie, $prix, $stock, $seuil_alerte, $image_plant){
+    $sql = "INSERT INTO plante (nom, categorie, prix, stock, seuil_alerte, image_plant)
+    VALUES (:nom, :categorie, :prix, :stock, :seuil_alerte, :image_plant)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['nom' => $nom, 'categorie' => $categorie, 'prix' => $prix, 'stock' => $stock, 'seuil_alerte' => $seuil_alerte, 'image_plant' => $image_plant]);
+}

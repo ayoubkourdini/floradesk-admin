@@ -43,10 +43,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $erreurs['image_plant'] = "Veuillez saisir une URL valide.";
     }
     if(empty($erreurs)){
-    $sql = "INSERT INTO plante (nom, categorie, prix, stock, seuil_alerte, image_plant)
-    VALUES (:nom, :categorie, :prix, :stock, :seuil_alerte, :image_plant)";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute(['nom' => $nom, 'categorie' => $categorie, 'prix' => $prix, 'stock' => $stock, 'seuil_alerte' => $seuil_alerte, 'image_plant' => $image_plant]);
+    addPlant($pdo, $nom, $categorie, $prix, $stock, $seuil_alerte, $image_plant);
     header('Location: index.php');
     exit;
 }
