@@ -3,6 +3,47 @@
 
 require_once 'config.php';
 require_once 'src/plantes.php';
+$categories = getAllCategories($pdo);
+
+$erreurs = [];
+
+if($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $nom = trim($_POST['nom']);
+    if(empty($nom)){
+        $erreurs['nom'] = "Le nom de la plante est obligatoire.";
+    }
+    $prix = trim($_POST['prix']);
+    if(!is_numeric($prix) || $prix <= 0){
+        $erreurs['prix'] = "Le prix doit être supérieur à 0.";
+    }
+    $stock = trim($_POST['stock']);
+    if(filter_var($stock, FILTER_VALIDATE_INT) === false || $stock < 0){
+        $erreurs['stock'] = "Le stock doit être un entier supérieur ou égal à 0.";
+    }
+    $seuil_alerte = trim($_POST['seuil_alerte']);
+    if(filter_var($seuil_alerte, FILTER_VALIDATE_INT) === false || $seuil_alerte <= 0){
+        $erreurs['seuil_alerte'] = "Le seuil d'alerte doit être un entier supérieur à 0.";
+    }
+
+    $categorie = trim($_POST['categorie']);
+
+    $categorieExiste = false;
+
+    foreach($categories as $category){
+        if($categorie == $category['id']){
+            $categorieExiste = true;
+        }
+    }
+
+    if(!$categorieExiste){
+        $erreurs['categorie'] = "Veuillez sélectionner une catégorie valide.";
+    }
+
+    $image_plant = trim($_POST['image_plant']);
+    if(!empty($image_plant) && filter_var($image_plant, FILTER_VALIDATE_URL) === false){
+    $erreurs['image_plant'] = "Veuillez saisir une URL valide.";
+}
+}
 
 if(isset($_GET['recherche'])){
     $recherche = $_GET['recherche'];
@@ -23,7 +64,6 @@ if(isset($_GET['tri'])){
 }
 
 $plantes = searchPlantes($pdo, $recherche, $categorie, $tri);
-$categories = getAllCategories($pdo);
 
 $totalPlantes = count($plantes);
 
@@ -124,6 +164,11 @@ foreach($plantes as $plante){
                             <label for="nom" class="block text-sm mb-1">Nom</label>
                             <input id="nom" name="nom" type="text"
                                 class="w-full rounded-lg p-2 text-stone-800">
+                            <?php if(isset($erreurs['nom'])): ?>
+                                <p class="text-red-300 text-sm">
+                                   <?php echo htmlspecialchars($erreurs['nom']); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div>
@@ -137,30 +182,55 @@ foreach($plantes as $plante){
                                     </option>
                                 <?php endforeach; ?>
                             </select>
+                            <?php if(isset($erreurs['categorie'])): ?>
+                                <p class="text-red-300 text-sm">
+                                   <?php echo htmlspecialchars($erreurs['categorie']); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div>
                             <label for="prix" class="block text-sm mb-1">Prix (DH)</label>
                             <input id="prix" name="prix" type="number" step="0.01"
                                 class="w-full rounded-lg p-2 text-stone-800">
+                                <?php if(isset($erreurs['prix'])): ?>
+                                <p class="text-red-300 text-sm">
+                                   <?php echo htmlspecialchars($erreurs['prix']); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div>
                             <label for="stock" class="block text-sm mb-1">Stock</label>
                             <input id="stock" name="stock" type="number"
                                 class="w-full rounded-lg p-2 text-stone-800">
+                            <?php if(isset($erreurs['stock'])): ?>
+                                <p class="text-red-300 text-sm">
+                                   <?php echo htmlspecialchars($erreurs['stock']); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div>
                             <label for="seuil_alerte" class="block text-sm mb-1">Seuil d'alerte</label>
                             <input id="seuil_alerte" name="seuil_alerte" type="number"
                                 class="w-full rounded-lg p-2 text-stone-800">
+                            <?php if(isset($erreurs['seuil_alerte'])): ?>
+                                <p class="text-red-300 text-sm">
+                                   <?php echo htmlspecialchars($erreurs['seuil_alerte']); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div>
                             <label for="image_plant" class="block text-sm mb-1">Image (URL optionnelle)</label>
                             <input id="image_plant" name="image_plant" type="text"
                                 class="w-full rounded-lg p-2 text-stone-800">
+                            <?php if(isset($erreurs['image_plant'])): ?>
+                                <p class="text-red-300 text-sm">
+                                   <?php echo htmlspecialchars($erreurs['image_plant']); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <button type="submit"
