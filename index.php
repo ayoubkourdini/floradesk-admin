@@ -166,23 +166,6 @@ foreach($plantes as $plante){
         </div>
     </section>
 
-            <div class="bg-white rounded-2xl shadow-lg p-5">
-                <p id="kpi-quantite" class="text-4xl font-extrabold text-emerald-700">
-                    <?php echo $totalStock; ?>
-                </p>
-                <p class="text-sm text-stone-500">Unités en stock</p>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-lg p-5">
-                <p id="kpi-valeur" class="text-4xl font-extrabold text-emerald-700">
-                    <?php echo $valeurStock . " DH"; ?>
-                </p>
-                <p class="text-sm text-stone-500">Valeur de l'inventaire</p>
-            </div>
-
-        </div>
-    </section>
-
     <main class="max-w-6xl mx-auto px-4 py-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
